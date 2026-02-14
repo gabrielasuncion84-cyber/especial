@@ -154,4 +154,18 @@ body {
     right: 25px;
     z-index: 1001; /* Por encima de todo */
 
+
+/* Esto solo se aplica en celulares */
+@media (max-width: 600px) {
+    .polaroid {
+        box-shadow: 2px 2px 5px rgba(0,0,0,0.1); /* Sombras más simples */
+        transition: none; /* Quitar transiciones suaviza el scroll en móviles viejos */
+    }
+    .heart {
+        display: none; /* Opcional: si el móvil es muy lento, quitar corazones ayuda */
+    }
 }
+    
+
+}
+
