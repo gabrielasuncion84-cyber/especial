@@ -34,11 +34,16 @@ body {
     object-fit: cover;
 }
 
-.polaroid p {
-    font-family: 'Handlee', cursive, sans-serif; /* Usa una fuente tipo mano */
-    text-align: center;
-    margin-top: 15px;
-    color: #333;
+.polaroid {
+    background: white;
+    padding: 15px 15px 30px 15px;
+    /* Sombra más sólida, más fácil de renderizar */
+    box-shadow: 3px 3px 8px rgba(0,0,0,0.15); 
+    transform: rotate(var(--angle)) translateZ(0); /* <--- Fuerza el uso de la tarjeta de video */
+    transition: transform 0.2s ease-out; /* Animación más corta es más fluida */
+    cursor: pointer;
+    backface-visibility: hidden; /* Evita parpadeos */
+    will-change: transform; /* Avisa al navegador qué va a cambiar */
 }
 
 /* Botón de música */
@@ -52,26 +57,27 @@ body {
 /* ... (todo tu CSS anterior) ... */
 
 .heart {
-    position: absolute; /* Para que floten libremente */
-    color: red; /* O el color que quieras (pink, #ff69b4, etc.) */
-    font-size: 20px; /* Tamaño inicial */
-    opacity: 0; /* Empiezan invisibles */
-    pointer-events: none; /* Para que no bloqueen los clics en otros elementos */
-    animation: fall ease-in-out forwards; /* La animación de caída */
-    z-index: 99; /* Para que estén por encima de todo */
+    position: fixed; /* Mucho más ligero que absolute para animaciones largas */
+    top: -10%;
+    color: #ff4d6d;
+    font-size: 20px;
+    opacity: 0;
+    pointer-events: none;
+    animation: fall linear forwards; /* Cambiamos a 'linear' para que sea más suave */
+    z-index: 999;
 }
 
 @keyframes fall {
     0% {
-        transform: translateY(-20px) scale(0.5); /* Empiezan arriba y pequeños */
+        transform: translateY(0) scale(0.5) rotate(0deg);
         opacity: 0;
     }
     10% {
-        opacity: 0.8; /* Se hacen visibles */
+        opacity: 0.8;
     }
     100% {
-        transform: translateY(100vh) scale(1.5); /* Caen y se hacen más grandes */
-        opacity: 0; /* Se desvanecen al llegar abajo */
+        transform: translateY(110vh) scale(1.2) rotate(360deg);
+        opacity: 0;
     }
 }
 
@@ -83,17 +89,15 @@ body {
 
 .carta {
     background-color: #fff;
-    background-image: 
-        linear-gradient(90deg, transparent 79px, #abced4 79px, #abced4 81px, transparent 81px),
-        linear-gradient(#eee .1em, transparent .1em);
-    background-size: 100% 1.2em;
+    /* Simplificamos el gradiente para que sea menos pesado */
+    background-image: linear-gradient(#eee .1em, transparent .1em);
+    background-size: 100% 1.4em;
     width: 90%;
     max-width: 600px;
-    padding: 30px 30px 30px 90px; /* Espacio para el margen izquierdo */
-    box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
+    padding: 30px 30px 30px 50px; /* Reduje el padding izquierdo para móviles */
+    box-shadow: 4px 4px 10px rgba(0,0,0,0.1);
     border-radius: 5px;
-    transform: rotate(-1deg); /* Un poco inclinada para naturalidad */
-    position: relative;
+    transform: rotate(-1deg) translateZ(0);
 }
 
 /* Efecto de "bordes doblados" o textura */
@@ -149,4 +153,5 @@ body {
     top: 25px;
     right: 25px;
     z-index: 1001; /* Por encima de todo */
+
 }
