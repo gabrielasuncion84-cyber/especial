@@ -1,0 +1,152 @@
+body {
+    background-color: #fce4ec; /* Un rosa suave */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.gallery {
+    padding: 50px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.polaroid {
+    background: white;
+    padding: 15px 15px 30px 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transform: rotate(var(--angle));
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.polaroid:hover {
+    transform: scale(1.1) rotate(0deg);
+    z-index: 10;
+}
+
+.polaroid img {
+    width: 200px;
+    height: 250px;
+    object-fit: cover;
+}
+
+.polaroid p {
+    font-family: 'Handlee', cursive, sans-serif; /* Usa una fuente tipo mano */
+    text-align: center;
+    margin-top: 15px;
+    color: #333;
+}
+
+/* Botón de música */
+.music-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+}
+
+/* ... (todo tu CSS anterior) ... */
+
+.heart {
+    position: absolute; /* Para que floten libremente */
+    color: red; /* O el color que quieras (pink, #ff69b4, etc.) */
+    font-size: 20px; /* Tamaño inicial */
+    opacity: 0; /* Empiezan invisibles */
+    pointer-events: none; /* Para que no bloqueen los clics en otros elementos */
+    animation: fall ease-in-out forwards; /* La animación de caída */
+    z-index: 99; /* Para que estén por encima de todo */
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-20px) scale(0.5); /* Empiezan arriba y pequeños */
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8; /* Se hacen visibles */
+    }
+    100% {
+        transform: translateY(100vh) scale(1.5); /* Caen y se hacen más grandes */
+        opacity: 0; /* Se desvanecen al llegar abajo */
+    }
+}
+
+.carta-container {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.carta {
+    background-color: #fff;
+    background-image: 
+        linear-gradient(90deg, transparent 79px, #abced4 79px, #abced4 81px, transparent 81px),
+        linear-gradient(#eee .1em, transparent .1em);
+    background-size: 100% 1.2em;
+    width: 90%;
+    max-width: 600px;
+    padding: 30px 30px 30px 90px; /* Espacio para el margen izquierdo */
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
+    border-radius: 5px;
+    transform: rotate(-1deg); /* Un poco inclinada para naturalidad */
+    position: relative;
+}
+
+/* Efecto de "bordes doblados" o textura */
+.carta::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    pointer-events: none;
+}
+
+.carta p {
+    font-family: 'Caveat', cursive; /* Fuente tipo mano */
+    font-size: 1.6rem;
+    line-height: 1.2;
+    color: #2c3e50;
+    margin: 0;
+}
+
+#music-btn {
+    font-family: 'Caveat', cursive; /* Misma fuente que la carta */
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #555;
+    background-color: #fff; /* Blanco como el papel */
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    
+    /* Efecto de papel / etiqueta */
+    box-shadow: 3px 3px 10px rgba(0,0,0,0.1);
+    border-radius: 2px;
+    border-left: 4px solid #ff4d6d; /* Un detalle de color romántico */
+    
+    transition: all 0.3s ease;
+    transform: rotate(2deg); /* Un poco inclinado para el estilo aesthetic */
+}
+
+#music-btn:hover {
+    transform: scale(1.1) rotate(0deg); /* Se endereza al pasar el mouse */
+    background-color: #fff0f3; /* Cambia a un blanco rosado suave */
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.2);
+}
+
+#music-btn:active {
+    transform: scale(0.95);
+}
+
+/* Contenedor para que el botón flote en la esquina superior */
+.music-container {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 1001; /* Por encima de todo */
+}
